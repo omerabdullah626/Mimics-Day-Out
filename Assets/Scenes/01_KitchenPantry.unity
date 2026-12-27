@@ -19616,6 +19616,9 @@ MonoBehaviour:
   exit: {fileID: 1228767845}
   marker: {fileID: 1079618748}
   ring: {fileID: 230256189}
+  sockets:
+  - {fileID: 1484553384}
+  - {fileID: 1779810231}
   cheese:
   - {fileID: 39059006}
   - {fileID: 285719482}

@@ -9,7 +9,7 @@ namespace MimicsDayOut
     {
         public Rigidbody chest;
         public Transform model, lid, gate, exit, marker, ring;
-        public Transform[] cheese, coins, dots, sparks;
+        public Transform[] cheese, coins, dots, sparks, sockets;
         public Camera view;
         public PantryAudio sounds;
         public LayerMask scenery;
@@ -216,6 +216,11 @@ namespace MimicsDayOut
             {
                 if (!bounced) sounds.Impact();
                 bounced = true;
+                if (hit.point.y > 1.1f && hit.normal.y > .75f)
+                {
+                    ReturnCheese();
+                    return;
+                }
                 if (hit.normal.y > .75f)
                 {
                     flying.position = hit.point + Vector3.up * .21f;
@@ -228,11 +233,14 @@ namespace MimicsDayOut
             }
             flying.position = p;
             if (p.y < -1 || Mathf.Abs(p.x) > 8 || Mathf.Abs(p.z) > 6)
-            {
-                flying.position = homes[System.Array.IndexOf(cheese, flying)];
-                flying = null;
-                Say("Cheese returned to its starting spot", 2);
-            }
+                ReturnCheese();
+        }
+
+        void ReturnCheese()
+        {
+            flying.position = homes[System.Array.IndexOf(cheese, flying)];
+            flying = null;
+            Say("Cheese returned to its starting spot", 2);
         }
 
         void CheckRoom()
@@ -278,6 +286,8 @@ namespace MimicsDayOut
             model.rotation = Quaternion.LookRotation(facing) * Quaternion.Euler(0,0,sway * 7);
             lid.localRotation = Quaternion.Euler(-Held * 9 - 55 * Mathf.Sin(bite * Mathf.PI),0,0);
             gate.localPosition = Vector3.MoveTowards(gate.localPosition, Vector3.up * (Held == 2 ? 1.32f : 0), dt * 5);
+            for (int i = 0; i < sockets.Length; i++)
+                sockets[i].localScale = new Vector3(i < Held ? .39f : .13f, .03f, i < Held ? .39f : .13f);
             marker.gameObject.SetActive(target && !Aiming);
             if (target) marker.position = target.position + Vector3.up * (.78f + .08f * Mathf.Sin(Time.time * 6));
             ringAge += dt;
