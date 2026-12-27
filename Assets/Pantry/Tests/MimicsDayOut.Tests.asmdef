@@ -1,0 +1,6 @@
+{
+  "name": "MimicsDayOut.Tests",
+  "references": ["MimicsDayOut", "Unity.InputSystem"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}
